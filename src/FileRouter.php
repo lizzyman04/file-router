@@ -84,6 +84,37 @@ final class FileRouter
     }
 
     /**
+     * The full compiled route table, grouped per route file.
+     *
+     * Useful for adapters that hand routes off to another router (Laravel,
+     * Symfony) instead of dispatching here: each entry is one file + its URL
+     * pattern + every HTTP method it serves.
+     *
+     * @return list<array{methods:string[],pattern:string,file:string}>
+     */
+    public function routeTable(): array
+    {
+        $grouped = [];
+
+        foreach ($this->routes() as $key => $route) {
+            [$method] = \explode('|', $key, 2);
+            $id = $route['file'] . "\0" . $route['pattern'];
+
+            if (!isset($grouped[$id])) {
+                $grouped[$id] = [
+                    'methods' => [],
+                    'pattern' => $route['pattern'],
+                    'file' => $route['file'],
+                ];
+            }
+
+            $grouped[$id]['methods'][] = $method;
+        }
+
+        return \array_values($grouped);
+    }
+
+    /**
      * @return array<string,array{file:string,pattern:string,method:string,regex:string}>
      */
     private function routes(): array
