@@ -1,8 +1,8 @@
 <?php
 
-namespace Lizzyman04\FileRouter\Tests\Unit;
+namespace FileRouter\Tests\Unit;
 
-use Lizzyman04\FileRouter\FileRouter;
+use FileRouter\FileRouter;
 use PHPUnit\Framework\TestCase;
 
 class FileRouterTest extends TestCase

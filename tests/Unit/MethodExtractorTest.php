@@ -1,10 +1,10 @@
 <?php
 
-namespace Lizzyman04\FileRouter\Tests\Unit;
+namespace FileRouter\Tests\Unit;
 
-use Lizzyman04\FileRouter\Extractor\FixedMethodExtractor;
-use Lizzyman04\FileRouter\Extractor\FlowMethodExtractor;
-use Lizzyman04\FileRouter\FileRouter;
+use FileRouter\Extractor\FixedMethodExtractor;
+use FileRouter\Extractor\FlowMethodExtractor;
+use FileRouter\FileRouter;
 use PHPUnit\Framework\TestCase;
 
 class MethodExtractorTest extends TestCase

@@ -1,6 +1,6 @@
 <?php
 
-namespace Lizzyman04\FileRouter;
+namespace FileRouter;
 
 /**
  * Result of matching a request against the route table.

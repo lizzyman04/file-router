@@ -1,6 +1,6 @@
 <?php
 
-namespace Lizzyman04\FileRouter;
+namespace FileRouter;
 
 /**
  * Determines which HTTP methods a route file handles.

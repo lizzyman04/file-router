@@ -1,8 +1,8 @@
 <?php
 
-namespace Lizzyman04\FileRouter\Extractor;
+namespace FileRouter\Extractor;
 
-use Lizzyman04\FileRouter\MethodExtractor;
+use FileRouter\MethodExtractor;
 
 /**
  * Reads HTTP methods from Fluxor-style `Flow::METHOD()` declarations.

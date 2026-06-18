@@ -28,12 +28,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Lizzyman04\\FileRouter\\": "src/"
+            "FileRouter\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Lizzyman04\\FileRouter\\Tests\\": "tests/"
+            "FileRouter\\Tests\\": "tests/"
         }
     },
     "scripts": {

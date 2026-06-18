@@ -1,6 +1,6 @@
 <?php
 
-namespace Lizzyman04\FileRouter;
+namespace FileRouter;
 
 /**
  * Scans a routes directory and compiles it into a flat route table.

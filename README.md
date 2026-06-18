@@ -30,7 +30,7 @@ Matching is specificity-ordered: **static > dynamic > catch-all**, so
 ## Standalone usage
 
 ```php
-use Lizzyman04\FileRouter\FileRouter;
+use FileRouter\FileRouter;
 
 $router = new FileRouter(__DIR__ . '/routes');
 
@@ -70,7 +70,7 @@ $router = new FileRouter(__DIR__ . '/routes', [
     'cache'    => true,
 
     // How route files declare their HTTP methods. Default: Flow syntax.
-    'methodExtractor' => new \Lizzyman04\FileRouter\Extractor\FlowMethodExtractor(),
+    'methodExtractor' => new \FileRouter\Extractor\FlowMethodExtractor(),
 ]);
 
 $router->clearCache(); // invalidate the compiled table

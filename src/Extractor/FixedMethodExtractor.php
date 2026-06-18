@@ -1,8 +1,8 @@
 <?php
 
-namespace Lizzyman04\FileRouter\Extractor;
+namespace FileRouter\Extractor;
 
-use Lizzyman04\FileRouter\MethodExtractor;
+use FileRouter\MethodExtractor;
 
 /**
  * Treats every route file as handling the same fixed set of HTTP methods.

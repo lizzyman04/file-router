@@ -1,6 +1,6 @@
 <?php
 
-namespace Lizzyman04\FileRouter;
+namespace FileRouter;
 
 /**
  * Optional on-disk cache for the compiled route table.

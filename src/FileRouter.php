@@ -1,8 +1,8 @@
 <?php
 
-namespace Lizzyman04\FileRouter;
+namespace FileRouter;
 
-use Lizzyman04\FileRouter\Extractor\FlowMethodExtractor;
+use FileRouter\Extractor\FlowMethodExtractor;
 
 /**
  * Next.js-style file-based router for PHP. Framework-agnostic, zero runtime deps.
