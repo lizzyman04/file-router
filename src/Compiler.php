@@ -96,10 +96,7 @@ final class Compiler
                 if ($name === 'index') {
                     continue;
                 }
-                $segment = $this->mapSegment($name);
-                if ($segment !== null) {
-                    $segments[] = $segment;
-                }
+                $segments[] = $this->mapSegment($name);
                 continue;
             }
 
@@ -108,16 +105,13 @@ final class Compiler
                 continue;
             }
 
-            $segment = $this->mapSegment($part);
-            if ($segment !== null) {
-                $segments[] = $segment;
-            }
+            $segments[] = $this->mapSegment($part);
         }
 
         return empty($segments) ? '/' : '/' . \implode('/', $segments);
     }
 
-    private function mapSegment(string $part): ?string
+    private function mapSegment(string $part): string
     {
         if (\preg_match('/^\[\.\.\.([a-zA-Z_][a-zA-Z0-9_]*)\]$/', $part, $m)) {
             return '{' . $m[1] . ':*}';
@@ -134,7 +128,7 @@ final class Compiler
             return '#^/$#';
         }
 
-        $parts = \preg_split('/(\{[a-zA-Z_][a-zA-Z0-9_]*(?::\*)?\})/', $pattern, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $parts = \preg_split('/(\{[a-zA-Z_][a-zA-Z0-9_]*(?::\*)?\})/', $pattern, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [];
         $regex = '';
 
         foreach ($parts as $part) {
