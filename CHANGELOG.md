@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.0] - 2026-12-29
 
 ### Changed
 - Routes are matched segment by segment, preferring static segments from the left, as in Next.js: `/b/new` matches `b/[id].php` rather than `[x]/new.php`. Clear any compiled-route cache after upgrading.
