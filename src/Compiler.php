@@ -13,7 +13,7 @@ namespace FileRouter;
  *   (group)/...      -> group segment is stripped from the URL
  *
  * Output is keyed "METHOD|pattern" so multiple methods per file each get a row,
- * sorted by specificity (static > dynamic > catch-all) so the first regex hit
+ * sorted by specificity, segment by segment (static > dynamic > catch-all), so the first regex hit
  * during matching is always the most specific route.
  */
 final class Compiler
@@ -74,7 +74,12 @@ final class Compiler
 
             foreach ($this->methodExtractor->extract($fullPath) as $method) {
                 $method = \strtoupper($method);
-                $routes[$method . '|' . $pattern] = [
+                $key = $method . '|' . $pattern;
+                if (isset($routes[$key])) {
+                    \error_log("[file-router] {$method} {$pattern} is defined by both "
+                        . "{$routes[$key]['file']} and {$fullPath}; using the latter.");
+                }
+                $routes[$key] = [
                     'file' => $fullPath,
                     'pattern' => $pattern,
                     'method' => $method,
@@ -145,27 +150,36 @@ final class Compiler
     }
 
     /**
+     * Order routes so the first match is the most specific one, comparing
+     * segment by segment from the left: static, then dynamic, then catch-all.
+     *
      * @param array<string,array{file:string,pattern:string,method:string,regex:string}> $routes
      * @return array<string,array{file:string,pattern:string,method:string,regex:string}>
      */
     private function sort(array $routes): array
     {
-        \uasort($routes, static function (array $a, array $b): int {
-            $aCatch = \substr_count($a['pattern'], ':*}');
-            $bCatch = \substr_count($b['pattern'], ':*}');
-            if ($aCatch !== $bCatch) {
-                return $aCatch - $bCatch;
-            }
-
-            $aParams = \substr_count($a['pattern'], '{');
-            $bParams = \substr_count($b['pattern'], '{');
-            if ($aParams !== $bParams) {
-                return $aParams - $bParams;
-            }
-
-            return \strlen($b['pattern']) - \strlen($a['pattern']);
-        });
+        \uasort($routes, static fn(array $a, array $b): int => \strcmp(
+            self::specificity($a['pattern']),
+            self::specificity($b['pattern'])
+        ));
 
         return $routes;
+    }
+
+    /**
+     * One digit per segment, e.g. "/users/{id}" -> "01".
+     */
+    private static function specificity(string $pattern): string
+    {
+        $key = '';
+        foreach (\explode('/', \trim($pattern, '/')) as $segment) {
+            $key .= match (true) {
+                \str_ends_with($segment, ':*}') => '2',
+                \str_starts_with($segment, '{') => '1',
+                default => '0',
+            };
+        }
+
+        return $key;
     }
 }
