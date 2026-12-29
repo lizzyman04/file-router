@@ -56,10 +56,17 @@ final class Cache
             @\mkdir($this->dir, 0775, true);
         }
 
-        \file_put_contents(
-            $this->fileFor($routesDir),
-            '<?php return ' . \var_export($routes, true) . ';'
-        );
+        // Write aside and rename, so a concurrent request never reads half a file.
+        $file = $this->fileFor($routesDir);
+        $temporary = $file . '.' . \bin2hex(\random_bytes(6)) . '.tmp';
+
+        if (@\file_put_contents($temporary, '<?php return ' . \var_export($routes, true) . ';') === false) {
+            return; // An unwritable cache only costs speed.
+        }
+
+        if (!@\rename($temporary, $file)) {
+            @\unlink($temporary);
+        }
     }
 
     public function clear(string $routesDir): void
