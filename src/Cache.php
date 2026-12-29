@@ -48,7 +48,7 @@ final class Cache
      */
     public function put(string $routesDir, array $routes): void
     {
-        if (!$this->enabled) {
+        if (!$this->enabled || $this->dir === null) {
             return;
         }
 
